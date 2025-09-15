@@ -2,77 +2,43 @@
 //  CategoryView.swift
 //  SpecialistApp
 //
-//  Created by uvminstaller on 09/09/25.
+//  Created by uvminstaller on 13/09/25.
 //
 
 import SwiftUI
 
-struct Specialist: Identifiable {
-    var id: UUID = UUID()
-    var name: String
-    let specialty: String
-    let salaryRange: String
-    let rating: Double
-    let image: String
+struct Category: Identifiable {
+    let id = UUID()
+    let name: String
+    let icon: String
 }
 
 struct CategoryView: View {
-    let specialist: Specialist
+    let category: Category
     
     var body: some View {
-        HStack {
-            Image(systemName: "person.crop.circle.fill")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 40)
-                .clipShape(.circle)
-                .foregroundStyle(Color.background)
+        VStack(spacing: 8) {
+                Circle()
+                    .fill(Color.white.opacity(0.5))
+                    .frame(width: 70, height: 70)
+                    .overlay(
+                
+                Image(systemName: category.icon)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 30, height: 30)
+                    .foregroundColor(.background)
+            )
             
-            VStack (alignment: .leading) {
-                Text("Name")
-                    .font(.headline)
-                    .foregroundStyle(Color.background)
-                
-                Text("Specialty")
-                    .font(.caption)
-                
-                Text("$000.00 - $000.00")
-                    .font(.caption)
-                    .foregroundStyle(.gray)
-            }
-            
-            Spacer()
-            
-            VStack {
-                
-                HStack {
-                    Image(systemName: "star.fill")
-                        .foregroundStyle(.yellow)
-                        .font(.caption)
-                    
-                    Text(String(specialist.rating))
-                        .font(.caption)
-                        .fontWeight(.bold)
-                }
-                
-                Button(action: {}) {
-                    Text("Book Now!")
-                        .foregroundStyle(.white)
-                        .fontWeight(.bold)
-                        .padding(.horizontal)
-                        .background(Color.background)
-                        .cornerRadius(10)
-                }
-                
+            Text(category.name)
+                .font(.caption)
+                .foregroundColor(.white)
             }
         }
-        .frame(width: .infinity, height: 100)
-        .padding(.horizontal, 20)
-        .background(Color.white.opacity(0.8))
     }
-}
 
 #Preview {
-
-    //CategoryView(specialists: specialists[0])
+    CategoryView(
+        category: Category(name: "Eyebrows", icon: "eye")
+    )
 }
